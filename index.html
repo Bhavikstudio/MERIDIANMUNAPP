@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0709">
+  <meta name="description" content="Offline-first personal Model United Nations research workstation.">
+  <title>Meridian | Personal MUN Engine</title>
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <link rel="icon" href="static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="static/icon-192.png">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-research" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-intelligence" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="i-speech" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19zM14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-poi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-judge" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5.5l3.7-1 3 14.5-3.7 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="i-updates" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+  <div class="scrim" id="scrim"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">M</div><div><strong>MERIDIAN</strong><small>PERSONAL MUN ENGINE</small></div></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav id="navigation">
+        <button class="nav-item active" data-page="dashboard"><span><svg class="i" aria-hidden="true"><use href="#i-dashboard"/></svg></span> Overview</button>
+        <button class="nav-item" data-page="research"><span><svg class="i" aria-hidden="true"><use href="#i-research"/></svg></span> Research desk</button>
+        <button class="nav-item" data-page="intelligence"><span><svg class="i" aria-hidden="true"><use href="#i-intelligence"/></svg></span> Adaptive search</button>
+        <button class="nav-item" data-page="speech"><span><svg class="i" aria-hidden="true"><use href="#i-speech"/></svg></span> Speech studio</button>
+        <button class="nav-item" data-page="poi"><span><svg class="i" aria-hidden="true"><use href="#i-poi"/></svg></span> POI intelligence</button>
+        <button class="nav-item" data-page="judge"><span><svg class="i" aria-hidden="true"><use href="#i-judge"/></svg></span> Speech judge</button>
+        <button class="nav-item" data-page="library"><span><svg class="i" aria-hidden="true"><use href="#i-library"/></svg></span> Offline library</button>
+        <button class="nav-item" data-page="updates"><span><svg class="i" aria-hidden="true"><use href="#i-updates"/></svg></span> Library updates</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-indicator"><i id="connectionDot"></i><span id="connectionText">Checking connection…</span></div>
+        <small>Local-first · No API keys · No subscription</small>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open menu" aria-expanded="false"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div><span class="eyebrow">DIPLOMATIC WORKSPACE</span><strong id="pageHeading">Overview</strong></div>
+        <div class="top-actions"><span class="date-chip" id="today"></span><button class="button button-quiet" id="exportAll">Export workspace ↓</button></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero">
+          <div><span class="eyebrow light">YOUR RESEARCH. YOUR RECORD. YOUR EDGE.</span><h1>Prepare beyond<br>the obvious.</h1><p>A focused MUN workstation for evidence-led research, sharper speeches and substantive committee strategy.</p><button class="button button-light" data-go="research">Open research desk <b>→</b></button></div>
+          <div class="hero-orbit"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">MUN<br><small>INTELLIGENCE</small></div><span class="orbit-tag tag-a">LAW</span><span class="orbit-tag tag-b">POLICY</span><span class="orbit-tag tag-c">STRATEGY</span></div>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">WORKSPACE SNAPSHOT</span><h2>Your preparation, at a glance</h2></div><span class="muted" id="lastSaved">Saved locally</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon"><svg class="i" aria-hidden="true"><use href="#i-research"/></svg></span><strong id="statResearch">0</strong><small>Research notes</small></article>
+          <article class="stat-card"><span class="stat-icon"><svg class="i" aria-hidden="true"><use href="#i-speech"/></svg></span><strong id="statSpeeches">0</strong><small>Speech drafts</small></article>
+          <article class="stat-card"><span class="stat-icon"><svg class="i" aria-hidden="true"><use href="#i-poi"/></svg></span><strong id="statPois">0</strong><small>POI briefs</small></article>
+          <article class="stat-card"><span class="stat-icon"><svg class="i" aria-hidden="true"><use href="#i-library"/></svg></span><strong id="statSources">0</strong><small>Library entries</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-head"><div><span class="eyebrow">QUICK ACCESS</span><h3>Build your next argument</h3></div></div><div class="quick-grid">
+            <button class="quick-card" data-go="speech"><b><svg class="i" aria-hidden="true"><use href="#i-speech"/></svg></b><strong>Draft a speech</strong><small>Structure a concise, evidence-led intervention.</small></button>
+            <button class="quick-card" data-go="poi"><b><svg class="i" aria-hidden="true"><use href="#i-poi"/></svg></b><strong>Build a POI</strong><small>Turn a policy contradiction into a question.</small></button>
+            <button class="quick-card" data-go="judge"><b><svg class="i" aria-hidden="true"><use href="#i-judge"/></svg></b><strong>Evaluate a speech</strong><small>Score substance, originality and delivery-readiness.</small></button>
+            <button class="quick-card" data-go="library"><b><svg class="i" aria-hidden="true"><use href="#i-library"/></svg></b><strong>Open the library</strong><small>Search your saved offline knowledge.</small></button>
+          </div></article>
+          <article class="panel"><div class="panel-head"><div><span class="eyebrow">RECENT WORK</span><h3>Recently saved</h3></div></div><div id="recentItems" class="recent-list"><div class="empty-state">Your saved research and drafts will appear here.<br><button class="button button-quiet" id="loadSamples" type="button">Load example records</button></div></div></article>
+        </div>
+        <div class="notice"><b>Important:</b> This is a no-API, local-first toolkit. Its drafting and judging features use structured prompts, templates and your supplied evidence; it does not pretend to be a live AI model or independently verify claims.</div>
+      </section>
+
+      <section class="page" id="page-research">
+        <div class="page-intro"><span class="eyebrow">EVIDENCE BEFORE RHETORIC</span><h1>Research desk</h1><p>Build arguments from primary sources. Record the exact provision, case, paragraph and implication—not just a vague talking point.</p></div>
+        <div class="two-col">
+          <form class="panel form-panel" id="researchForm">
+            <h3>New research record</h3>
+            <label>Agenda / issue<input name="agenda" required placeholder="e.g. Governance of strategic maritime chokepoints"></label>
+            <div class="form-row"><label>Country / delegation<input name="country" placeholder="e.g. Iran"></label><label>Research category<select name="category"><option>Legal provision</option><option>Case / precedent</option><option>Country policy</option><option>Institutional mandate</option><option>Statistics / evidence</option><option>Uncommon angle</option><option>Proposed mechanism</option></select></label></div>
+            <label>Core finding<textarea name="finding" required rows="4" placeholder="State the finding in your own words."></textarea></label>
+            <div class="form-row"><label>Exact reference<input name="reference" placeholder="Article / paragraph / document number"></label><label>Source URL<input name="url" type="url" placeholder="https://…"></label></div>
+            <label>Why it matters / loophole / implication<textarea name="implication" rows="3" placeholder="What does this establish? What does it fail to address?"></textarea></label>
+            <label>Reliability<select name="reliability"><option>Primary official source</option><option>Official secondary source</option><option>Academic / expert source</option><option>Needs verification</option></select></label>
+            <button class="button button-primary" type="submit">Save research record</button>
+          </form>
+          <div class="panel guidance"><span class="eyebrow">RESEARCH STANDARD</span><h3>The uncommon-angle test</h3><ol><li><b>Provision:</b> What exact legal text applies?</li><li><b>Interpretation:</b> What does it permit, prohibit or leave unresolved?</li><li><b>Evidence:</b> Which judgment, state practice or official record supports the argument?</li><li><b>Contradiction:</b> Where does practice diverge from stated policy?</li><li><b>Consequence:</b> Why should the committee care?</li><li><b>Mechanism:</b> What can this committee lawfully and practically do?</li></ol><div class="callout">Avoid calling something a “loophole” until you can identify the precise text and explain the legal gap.</div></div>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>Saved research</h3><input class="search-input" id="researchSearch" placeholder="Search your research…"></div><div id="researchList" class="record-list"></div></div>
+      </section>
+
+      <section class="page" id="page-intelligence">
+        <div class="page-intro"><span class="eyebrow">LOCAL INDEX · RELEVANCE RANKING · NO NETWORK REQUIRED</span><h1>Adaptive search library</h1><p>Search every saved research record, speech, POI and weekly update from one place. Results are ranked locally using term relevance, phrase matches, field importance and your own selection feedback.</p></div>
+        <div class="panel search-workbench">
+          <div class="search-main"><input id="engineQuery" class="engine-query" type="search" placeholder="Search concepts (press / to focus), treaty articles, countries, arguments, POIs…" autocomplete="off"><button class="button button-primary" id="runEngineSearch">Search library</button></div>
+          <div class="search-controls">
+            <label>Search in <select id="engineScope"><option value="all">Everything</option><option value="research">Research & evidence</option><option value="speech">Speeches</option><option value="poi">POI briefs</option><option value="updates">Library updates</option></select></label>
+            <label>Sort <select id="engineSort"><option value="relevance">Best match</option><option value="recent">Most recent</option></select></label>
+            <label class="check-label"><input type="checkbox" id="exactPhrase"> Exact phrase boost</label>
+          </div>
+          <div id="searchSuggestions" class="search-suggestions"></div>
+          <div class="search-summary" id="searchSummary">Your local index is ready. Search terms are processed on this device.</div>
+          <div id="engineResults" class="engine-results"><div class="empty-state">Save research, speeches or POIs, then search them here.</div></div>
+        </div>
+        <div class="panel search-help"><h3>How ranking works</h3><div class="rubric-grid"><div><b>Relevance</b><p>Term frequency and rarity rank records that actually discuss your query.</p></div><div><b>Field weighting</b><p>Titles, agenda, country, legal references and tags matter more than body text.</p></div><div><b>Adaptive signal</b><p>Opening a result gently improves similar future matches on this device. You can reset this signal.</p></div></div><div class="search-footer"><span class="muted">Private local index · no API · no tracking · no external libraries</span><button class="text-action" id="resetSearchLearning">Reset search learning</button></div></div>
+      </section>
+
+      <section class="page" id="page-speech">
+        <div class="page-intro"><span class="eyebrow">ARGUMENT, NOT DECORATION</span><h1>Speech studio</h1><p>Use a disciplined structure to turn verified research into a committee-ready intervention.</p></div>
+        <div class="two-col">
+          <form class="panel form-panel" id="speechForm"><h3>Speech brief</h3>
+            <label>Agenda<input name="agenda" required placeholder="Committee agenda"></label>
+            <div class="form-row"><label>Delegation<input name="country" placeholder="Country / party"></label><label>Speech type<select name="type"><option>General Speakers List</option><option>Opening statement</option><option>Moderated caucus</option><option>Right of reply</option><option>Closing statement</option></select></label></div>
+            <div class="form-row"><label>Duration<select name="duration"><option>30 seconds</option><option>45 seconds</option><option selected>60 seconds</option><option>75 seconds</option><option>90 seconds</option><option>120 seconds</option></select></label><label>Strategic tone<select name="tone"><option>Legal and analytical</option><option>Diplomatic and firm</option><option>Conciliatory</option><option>Critical but evidence-led</option></select></label></div>
+            <label>Uncommon angle / central claim<input name="angle" placeholder="The overlooked issue you want to own"></label>
+            <label>Evidence to include<textarea name="evidence" rows="3" placeholder="Paste exact provisions, cases, statistics and source references."></textarea></label>
+            <label>Proposed action<textarea name="solution" rows="2" placeholder="What should the committee do, within its mandate?"></textarea></label>
+            <button class="button button-primary" type="submit">Generate structured draft</button>
+          </form>
+          <div class="panel output-panel"><div class="panel-head"><h3>Draft workspace</h3><button class="button button-quiet" id="copySpeech">Copy text</button></div><div id="speechOutput" class="draft-output"><p class="empty-state">Complete the brief to generate a structured speech draft here.</p></div><div class="output-actions"><button class="button button-secondary" id="saveSpeech" disabled>Save draft</button><span class="muted" id="speechWordCount">0 words</span></div></div>
+        </div>
+        <div class="notice">The studio creates a structured first draft from your inputs. Verify every factual and legal claim against the cited primary source before speaking.</div>
+      </section>
+
+      <section class="page" id="page-poi">
+        <div class="page-intro"><span class="eyebrow">QUESTION THE POLICY GAP</span><h1>POI intelligence</h1><p>Build precise questions that require a substantive answer—not a speech disguised as a question.</p></div>
+        <div class="two-col">
+          <form class="panel form-panel" id="poiForm"><h3>POI builder</h3>
+            <label>Target delegation<input name="target" required placeholder="Country / party"></label>
+            <label>Target's stated policy<textarea name="policy" required rows="3" placeholder="What have they said, proposed or defended?"></textarea></label>
+            <label>Contradictory evidence<textarea name="evidence" rows="3" placeholder="A treaty provision, vote, policy, case or statistic. Include the source."></textarea></label>
+            <label>Question angle<select name="angle"><option>Implementation gap</option><option>Legal inconsistency</option><option>Funding and feasibility</option><option>Accountability</option><option>Jurisdiction / mandate</option><option>Unintended consequences</option></select></label>
+            <label>Desired pressure<select name="pressure"><option>Firm but diplomatic</option><option>Technical and legal</option><option>Short and direct</option></select></label>
+            <button class="button button-primary" type="submit">Build POI options</button>
+          </form>
+          <div class="panel output-panel"><div class="panel-head"><h3>Question options</h3><button class="button button-quiet" id="copyPoi">Copy</button></div><div id="poiOutput" class="draft-output"><p class="empty-state">Your POI options will appear here.</p></div><button class="button button-secondary" id="savePoi" disabled>Save POI brief</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-judge">
+        <div class="page-intro"><span class="eyebrow">SUBSTANCE OVER SOUND</span><h1>Speech judge</h1><p>A transparent rubric to assess the speech you paste. Scores are heuristic—not an official conference result or an AI evaluation.</p></div>
+        <div class="two-col">
+          <form class="panel form-panel" id="judgeForm"><h3>Evaluate a speech</h3><label>Speech text<textarea name="speech" required rows="12" placeholder="Paste the complete speech…"></textarea></label><label>Committee agenda<input name="agenda" placeholder="Optional: agenda"></label><label>Delegation<input name="country" placeholder="Optional: delegation"></label><button class="button button-primary" type="submit">Evaluate speech</button></form>
+          <div class="panel output-panel"><div class="panel-head"><h3>Evaluation report</h3><span class="score-total" id="totalScore">— / 100</span></div><div id="judgeOutput"><p class="empty-state">Your rubric and improvement report will appear here.</p></div></div>
+        </div>
+        <div class="panel rubric"><h3>Scoring rubric</h3><div class="rubric-grid"><div><b>Substance · 25</b><p>Specific claims, mechanisms and meaningful analysis.</p></div><div><b>Evidence · 20</b><p>Traceable legal, factual and institutional support.</p></div><div><b>Originality · 20</b><p>Distinct angle, non-obvious insight and independent thinking.</p></div><div><b>Diplomacy · 15</b><p>Delegation consistency, tact and persuasive framing.</p></div><div><b>Structure · 10</b><p>Clear progression, focus and time discipline.</p></div><div><b>Feasibility · 10</b><p>Solutions fit the committee's authority and capacity.</p></div></div></div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="page-intro"><span class="eyebrow">KNOWLEDGE THAT TRAVELS WITH YOU</span><h1>Offline library</h1><p>Store your own source records, case notes, mechanisms and useful arguments. Your browser keeps this workspace on this device.</p></div>
+        <div class="panel"><div class="panel-head"><h3>Knowledge index</h3><input class="search-input" id="librarySearch" placeholder="Search all saved knowledge…"></div><div class="library-filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="research">Research</button><button class="filter" data-filter="speech">Speeches</button><button class="filter" data-filter="poi">POIs</button><button class="filter" data-filter="updates">Updates</button></div><div id="libraryList" class="record-list"></div></div>
+        <div class="panel backup-panel"><div><h3>Protect your work</h3><p>Browser storage is local to this device and browser. Export regular backups so you can move your library or recover it.</p></div><div class="backup-actions"><button class="button button-primary" id="exportAll2">Export JSON backup</button><label class="button button-secondary upload-button">Import backup<input type="file" id="importFile" accept="application/json"></label></div></div>
+      </section>
+
+      <section class="page" id="page-updates">
+        <div class="page-intro"><span class="eyebrow">KEEP THE LIBRARY CURRENT</span><h1>Library updates</h1><p>A transparent weekly review workflow. This static, no-API edition does not crawl the web in the background; use the official source links below, then save verified discoveries into your local library.</p></div>
+        <div class="update-banner"><div class="update-icon"><svg class="i" aria-hidden="true"><use href="#i-updates"/></svg></div><div><span class="eyebrow light">WEEKLY KNOWLEDGE ROUTINE</span><h2>Discover · Verify · Archive</h2><p>Set a weekly reminder to review new official documents and add only material that changes your understanding of the agenda.</p></div></div>
+        <div class="source-grid">
+          <a class="source-card" href="https://documents.un.org/" target="_blank" rel="noopener"><b>UN Official Documents</b><span>Resolutions, reports and meeting records ↗</span></a>
+          <a class="source-card" href="https://www.icj-cij.org/" target="_blank" rel="noopener"><b>International Court of Justice</b><span>Judgments, orders and advisory opinions ↗</span></a>
+          <a class="source-card" href="https://www.itlos.org/" target="_blank" rel="noopener"><b>ITLOS</b><span>Cases, orders and advisory opinions ↗</span></a>
+          <a class="source-card" href="https://pca-cpa.org/" target="_blank" rel="noopener"><b>Permanent Court of Arbitration</b><span>Cases and arbitral materials ↗</span></a>
+          <a class="source-card" href="https://www.un.org/en/about-us/un-charter" target="_blank" rel="noopener"><b>UN Charter</b><span>Foundational mandate and principles ↗</span></a>
+          <a class="source-card" href="https://treaties.un.org/" target="_blank" rel="noopener"><b>UN Treaty Collection</b><span>Treaty texts and status ↗</span></a>
+          <a class="source-card" href="https://www.wto.org/" target="_blank" rel="noopener"><b>World Trade Organization</b><span>Agreements, disputes and official data ↗</span></a>
+          <a class="source-card" href="https://www.un.org/securitycouncil/" target="_blank" rel="noopener"><b>UN Security Council</b><span>Resolutions, sanctions and meeting records ↗</span></a>
+        </div>
+        <form class="panel form-panel update-form" id="updateForm"><h3>Log a weekly update</h3><div class="form-row"><label>Review date<input name="date" type="date" required></label><label>Agenda / topic<input name="topic" required placeholder="Topic reviewed"></label></div><label>New verified development<textarea name="development" rows="3" required placeholder="What is new? Include document number and date."></textarea></label><label>Source URL<input name="url" type="url" placeholder="https://…"></label><label>Why it changes the analysis<textarea name="impact" rows="2" placeholder="New precedent, changed position, new data, etc."></textarea></label><button class="button button-primary">Save update to library</button></form>
+        <div class="panel"><h3>Update history</h3><div id="updateHistory" class="record-list"></div></div>
+      </section>
+      <footer>MERIDIAN PERSONAL MUN ENGINE <span>Built for evidence-led diplomacy · Runs locally</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="static/app.js"></script>
+</body>
+</html>
